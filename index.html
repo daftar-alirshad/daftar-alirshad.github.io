@@ -480,13 +480,7 @@ function start(){
 function openBook(){
   const books=DATA.map(([b],i)=>[b.replace(' عز وجل',''),i]);
   let h=`<div class="tools"><div class="th"><span class="ttl"><i></i>ابحثي في الدفتر:</span><span class="prog" id="prog"></span></div><div class="srch"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m20 20-4.6-4.6"/></svg><input id="q" type="search" placeholder="اكتبي عنواناً أو رقم صفحة" aria-label="بحث"></div>
-  <div class="chips">${books.map(([b,i])=>`<button class="chip" data-b="${i}">${b}</button>`).join('')}</div></div>
-  <details class="tip"><summary>طريقة الكتابة عشان يطلع الشرح مرتّب</summary><ul>
-   <li><code>١-</code> أو <code>1.</code> أو «أولاً» في بداية السطر: خطوة مرقّمة في مربع شفاف، وبين الخطوات أسهم</li>
-   <li><code>←</code> أو <code>-></code> في بداية السطر: سطر بسهم</li>
-   <li>كلمة <code>قاعدة</code>: تطلع قبلها نجمة</li>
-   <li>زر <code>مليون خط</code> فوق كل فقرة: يحط عليها «مهم»</li></ul>
-   <p>الشكل هذا يطلع في ملف PDF وفي صورة الستوري.</p></details>`;
+  <div class="chips">${books.map(([b,i])=>`<button class="chip" data-b="${i}">${b}</button>`).join('')}</div></div>`;
   DATA.forEach(([book,items],b)=>{
     h+=`<div class="book" id="b${b}">${SUB[b]?`<small>${SUB[b]}</small>`:''}<h2>${book}</h2><span class="orn" aria-hidden="true"></span></div>`;
     ITEMS.filter(x=>x.b===b).forEach(x=>{
