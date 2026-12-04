@@ -408,6 +408,13 @@ body.writing #lqs{opacity:0;pointer-events:none;transition:opacity .3s}
 /* writing legend under the search box */
 .lg{position:relative;z-index:1;display:flex;flex-wrap:wrap;gap:4px 12px;justify-content:center;margin:9px 2px 0;font:700 12px Tajawal,sans-serif;color:#fff}
 .lg span{display:inline-flex;align-items:center;gap:5px;white-space:nowrap}
+.lg .to{font-style:normal;opacity:.65;font-size:11px}
+.lg em{font-style:normal;font-weight:600}
+.lg em.lb{font-weight:800}
+.lg em.lh{background:rgba(190,220,245,.85);color:#2a241d;border-radius:4px;padding:1px 5px 0}
+.lg em.lk{color:#d6e8f6;font-weight:800}
+.lg .ln{display:inline-grid;place-items:center;width:17px;height:17px;border-radius:50%;background:#eaf3fb;color:#36607f;font:800 10px/1 Tajawal,sans-serif;margin-inline-end:4px;padding-top:1px}
+.lg code{direction:rtl!important}
 .lg code{font:800 12px Tajawal,sans-serif;background:rgba(255,250,242,.2);border:1px solid rgba(255,250,242,.4);border-radius:6px;padding:2px 6px 0;direction:ltr;unicode-bidi:isolate}
 body.writing .lg{display:none}
 .tools.big .lg,#hero .lg{display:none!important}
@@ -417,10 +424,10 @@ body.writing .lg.wlg{display:flex!important;position:fixed;z-index:12;top:calc(1
 .note .rv{display:none;position:relative;z-index:1;min-height:62px;font:500 17px/1.85 Tajawal,sans-serif;color:var(--ink);padding:0 4px;cursor:text;white-space:pre-wrap;overflow-wrap:anywhere}
 .note.fm textarea{display:none}.note.fm .rv{display:block}
 .rv .rgap{height:.5em}.rv b{font-weight:800}
-.rv mark.hl{background:linear-gradient(transparent 22%,var(--hlc) 22% 92%,transparent 92%);color:inherit;border-radius:3px;padding:0 2px}
+.rv mark.rhl{background:rgba(170,207,238,.6);color:inherit;border-radius:4px;padding:1px 3px;-webkit-box-decoration-break:clone;box-decoration-break:clone}
 .rv .rs{font-style:normal;color:#d9b24e;margin-inline-end:3px}
 .rv .rk{color:light-dark(#36607f,#b5d4ec);font-weight:700}
-.rv .rq{color:light-dark(#6b5b45,#d6c6a6);font-weight:700;background:light-dark(rgba(125,107,85,.08),rgba(255,255,255,.06));border-inline-start:3px solid var(--sage);padding:0 6px;border-radius:3px}
+.rv .rq{color:light-dark(#6b5b45,#d6c6a6);font-weight:700}
 .rv .rstep{display:flex;gap:9px;align-items:flex-start;background:light-dark(rgba(255,255,255,.62),rgba(255,255,255,.05));border:1px solid color-mix(in srgb,var(--rose) 30%,transparent);border-radius:10px;padding:6px 10px 4px;margin:4px 0}
 .rv .rn{flex:none;width:26px;height:26px;margin-top:3px;border-radius:50%;display:grid;place-items:center;background:#eaf3fb;border:1px solid #9fc2e1;color:#36607f;font:800 14px/1 Tajawal,sans-serif;padding-top:2px}
 .rv .rdown{color:#8fb8dc;font-weight:800;line-height:1;padding-inline-start:16px}
@@ -499,8 +506,8 @@ function start(){
 
 function openBook(){
   const books=DATA.map(([b],i)=>[b.replace(' عز وجل',''),i]);
-  let h=`<div class="tools"><div class="th"><span class="ttl"><i></i>ابحثي في الدفتر:</span><span class="prog" id="prog"></span></div><div class="srch"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m20 20-4.6-4.6"/></svg><input id="q" type="search" placeholder="اكتبي عنواناً أو رقم صفحة" aria-label="بحث"></div><div class="lg" aria-label="طريقة الكتابة"><span><code>-&gt;</code>سهم</span><span><code>( )</code>عريض</span><span><code>[ ]</code>تظليل</span><span><code>" "</code>اقتباس</span><span><code>قاعدة:</code>نجمة</span><span><code>١-</code>خطوة</span></div>
-  <div class="chips">${books.map(([b,i])=>`<button class="chip" data-b="${i}">${b}</button>`).join('')}</div></div><div class="lg wlg" aria-hidden="true"><span><code>-&gt;</code>سهم</span><span><code>( )</code>عريض</span><span><code>[ ]</code>تظليل</span><span><code>" "</code>اقتباس</span><span><code>قاعدة:</code>نجمة</span><span><code>١-</code>خطوة</span></div>`;
+  let h=`<div class="tools"><div class="th"><span class="ttl"><i></i>ابحثي في الدفتر:</span><span class="prog" id="prog"></span></div><div class="srch"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m20 20-4.6-4.6"/></svg><input id="q" type="search" placeholder="اكتبي عنواناً أو رقم صفحة" aria-label="بحث"></div><div class="lg" aria-label="طريقة الكتابة"><span><code>-&gt; نص</code><i class="to">=</i><em>← نص</em></span><span><code>(عريض)</code><i class="to">=</i><em class="lb">عريض</em></span><span><code>[تظليل]</code><i class="to">=</i><em class="lh">تظليل</em></span><span><code>"اقتباس"</code><i class="to">=</i><em class="lb">«اقتباس»</em></span><span><code>قاعدة:</code><i class="to">=</i><em class="lk">★ قاعدة:</em></span><span><code>١.</code><i class="to">=</i><em><b class="ln">١</b>ترقيم</em></span></div>
+  <div class="chips">${books.map(([b,i])=>`<button class="chip" data-b="${i}">${b}</button>`).join('')}</div></div><div class="lg wlg" aria-hidden="true"><span><code>-&gt; نص</code><i class="to">=</i><em>← نص</em></span><span><code>(عريض)</code><i class="to">=</i><em class="lb">عريض</em></span><span><code>[تظليل]</code><i class="to">=</i><em class="lh">تظليل</em></span><span><code>"اقتباس"</code><i class="to">=</i><em class="lb">«اقتباس»</em></span><span><code>قاعدة:</code><i class="to">=</i><em class="lk">★ قاعدة:</em></span><span><code>١.</code><i class="to">=</i><em><b class="ln">١</b>ترقيم</em></span></div>`;
   DATA.forEach(([book,items],b)=>{
     h+=`<div class="book" id="b${b}">${SUB[b]?`<small>${SUB[b]}</small>`:''}<h2>${book}</h2><span class="orn" aria-hidden="true"></span></div>`;
     ITEMS.filter(x=>x.b===b).forEach(x=>{
@@ -733,7 +740,7 @@ function inlineToks(line){const out=[],rx=/\(([^()]*)\)|\[([^\[\]]*)\]|"([^"]*)"
   while(m=rx.exec(line)){words(line.slice(i,m.index),'',out);if(m[1]!=null)words(m[1],'b',out);else if(m[2]!=null)words(m[2],'h',out);else{const n=out.length;words(m[3]??m[4],'q',out);if(out.length>n){out[n].w='«'+out[n].w;out[out.length-1].w+='»'}}i=rx.lastIndex}
   words(line.slice(i),'',out);return out}
 /* the same marks shown on the page when she is not editing a note */
-function fmtInline(s){return esc(s).replace(/&quot;([^&]*?)&quot;|“([^”]*)”/g,(_,a,b)=>'<span class="rq">«'+(a??b)+'»</span>').replace(/\(([^()]*)\)/g,'<b>$1</b>').replace(/\[([^\[\]]*)\]/g,'<mark class="hl">$1</mark>').replace(/(قاعد[ةه]|قواعد)([\s\S]*)$/,'<i class="rs" aria-hidden="true">★</i><span class="rk">$1$2</span>')}
+function fmtInline(s){return esc(s).replace(/&quot;([^&]*?)&quot;|“([^”]*)”/g,(_,a,b)=>'<span class="rq">«'+(a??b)+'»</span>').replace(/\(([^()]*)\)/g,'<b>$1</b>').replace(/\[([^\[\]]*)\]/g,'<mark class="rhl">$1</mark>').replace(/(قاعد[ةه]|قواعد)([\s\S]*)$/,'<i class="rs" aria-hidden="true">★</i><span class="rk">$1$2</span>')}
 function fmtHTML(text){let h='',prev='';
   String(text).replace(/\r/g,'').split('\n').forEach(raw=>{
     if(!raw.trim()){h+='<div class="rgap"></div>';prev='';return}
