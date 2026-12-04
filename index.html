@@ -405,6 +405,24 @@ mark.m{background:linear-gradient(transparent 30%,var(--hlc) 30% 92%,transparent
 .lqw .lqs svg{width:17px;height:17px}
 body.writing #lqs{opacity:0;pointer-events:none;transition:opacity .3s}
 @media (max-width:380px){.lqw .lqb{font-size:14px}.lqw .lqb b{display:none}}
+/* writing legend under the search box */
+.lg{position:relative;z-index:1;display:flex;flex-wrap:wrap;gap:4px 12px;justify-content:center;margin:9px 2px 0;font:700 12px Tajawal,sans-serif;color:#fff}
+.lg span{display:inline-flex;align-items:center;gap:5px;white-space:nowrap}
+.lg code{font:800 12px Tajawal,sans-serif;background:rgba(255,250,242,.2);border:1px solid rgba(255,250,242,.4);border-radius:6px;padding:2px 6px 0;direction:ltr;unicode-bidi:isolate}
+body.writing .lg{display:none}
+.wlg{display:none!important}
+body.writing .lg.wlg{display:flex!important;position:fixed;z-index:12;top:calc(10px + env(safe-area-inset-top));left:50%;transform:translateX(-50%);width:max-content;max-width:calc(100vw - 24px);margin:0;padding:8px 14px 6px;border-radius:16px;background-color:#9d8d75;background-image:linear-gradient(160deg,#ab9b82,#86765f);box-shadow:0 14px 28px -16px rgba(90,75,55,.6);animation:uIn .3s ease}
+/* a note shown with its marks when she is not editing it */
+.note .rv{display:none;position:relative;z-index:1;min-height:62px;font:500 17px/1.85 Tajawal,sans-serif;color:var(--ink);padding:0 4px;cursor:text;white-space:pre-wrap;overflow-wrap:anywhere}
+.note.fm textarea{display:none}.note.fm .rv{display:block}
+.rv .rgap{height:.5em}.rv b{font-weight:800}
+.rv mark.hl{background:linear-gradient(transparent 22%,var(--hlc) 22% 92%,transparent 92%);color:inherit;border-radius:3px;padding:0 2px}
+.rv .rs{font-style:normal;color:#d9b24e;margin-inline-end:3px}
+.rv .rq{color:light-dark(#6b5b45,#d6c6a6);font-weight:700;background:light-dark(rgba(125,107,85,.08),rgba(255,255,255,.06));border-inline-start:3px solid var(--sage);padding:0 6px;border-radius:3px}
+.rv .rstep{display:flex;gap:9px;align-items:flex-start;background:light-dark(rgba(255,255,255,.62),rgba(255,255,255,.05));border:1px solid color-mix(in srgb,var(--rose) 30%,transparent);border-radius:10px;padding:6px 10px 4px;margin:4px 0}
+.rv .rn{flex:none;width:26px;height:26px;margin-top:3px;border-radius:50%;display:grid;place-items:center;background:#eaf3fb;border:1px solid #9fc2e1;color:#36607f;font:800 14px/1 Tajawal,sans-serif;padding-top:2px}
+.rv .rdown{color:#8fb8dc;font-weight:800;line-height:1;padding-inline-start:16px}
+.rv .rarw{display:flex;gap:8px;align-items:flex-start}.rv .ra{flex:none;color:#8a7a5f;font-weight:800}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 </head>
@@ -479,15 +497,15 @@ function start(){
 
 function openBook(){
   const books=DATA.map(([b],i)=>[b.replace(' عز وجل',''),i]);
-  let h=`<div class="tools"><div class="th"><span class="ttl"><i></i>ابحثي في الدفتر:</span><span class="prog" id="prog"></span></div><div class="srch"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m20 20-4.6-4.6"/></svg><input id="q" type="search" placeholder="اكتبي عنواناً أو رقم صفحة" aria-label="بحث"></div>
-  <div class="chips">${books.map(([b,i])=>`<button class="chip" data-b="${i}">${b}</button>`).join('')}</div></div>`;
+  let h=`<div class="tools"><div class="th"><span class="ttl"><i></i>ابحثي في الدفتر:</span><span class="prog" id="prog"></span></div><div class="srch"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m20 20-4.6-4.6"/></svg><input id="q" type="search" placeholder="اكتبي عنواناً أو رقم صفحة" aria-label="بحث"></div><div class="lg" aria-label="طريقة الكتابة"><span><code>-&gt;</code>سهم</span><span><code>( )</code>عريض</span><span><code>[ ]</code>تظليل</span><span><code>" "</code>اقتباس</span><span><code>قاعدة:</code>نجمة</span><span><code>١-</code>خطوة</span></div>
+  <div class="chips">${books.map(([b,i])=>`<button class="chip" data-b="${i}">${b}</button>`).join('')}</div></div><div class="lg wlg" aria-hidden="true"><span><code>-&gt;</code>سهم</span><span><code>( )</code>عريض</span><span><code>[ ]</code>تظليل</span><span><code>" "</code>اقتباس</span><span><code>قاعدة:</code>نجمة</span><span><code>١-</code>خطوة</span></div>`;
   DATA.forEach(([book,items],b)=>{
     h+=`<div class="book" id="b${b}">${SUB[b]?`<small>${SUB[b]}</small>`:''}<h2>${book}</h2><span class="orn" aria-hidden="true"></span></div>`;
     ITEMS.filter(x=>x.b===b).forEach(x=>{
       const v=notes[x.id]||'';
       const im=!!IMP[x.id];
       h+=`<article class="item${v.trim()?' has':''}${im?' imp-on':''}" id="i${x.id}" data-b="${b}"><span class="mhm" aria-hidden="true">مهم</span><button class="imp" type="button" data-imp="${x.id}" aria-pressed="${im}"><i class="dot"></i>مليون خط</button><div class="ih"><h3>${esc(x.t)}</h3>${x.p?`<span class="pg">ص ${AR(x.p)}</span>`:`<span class="pg n">${AR(x.n)}</span>`}</div>
-      <div class="note"><label for="t${x.id}"><svg class="lpen" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l1.2-4.4L16.6 4.2a2 2 0 0 1 2.8 0l.4.4a2 2 0 0 1 0 2.8L8.4 18.8Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>فوائد الشرح</label><textarea id="t${x.id}" data-id="${x.id}" placeholder="اكتبي الشرح هنا…">${esc(v)}</textarea></div>
+      <div class="note"><label for="t${x.id}"><svg class="lpen" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l1.2-4.4L16.6 4.2a2 2 0 0 1 2.8 0l.4.4a2 2 0 0 1 0 2.8L8.4 18.8Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>فوائد الشرح</label><textarea id="t${x.id}" data-id="${x.id}" placeholder="اكتبي الشرح هنا…">${esc(v)}</textarea><div class="rv" data-rv="${x.id}" role="button" tabindex="0" aria-label="تعديل الشرح"></div></div>
       <div class="foot2"><span class="st" id="s${x.id}">${v.trim()?'محفوظ':''}</span></div></article>`;
     });
   });
@@ -498,6 +516,9 @@ function openBook(){
   if(!$('#lq')){const lw=document.createElement('div');lw.className='lqw';const ls=document.createElement('button');ls.className='lqb lqs';ls.id='lqs';ls.hidden=true;ls.type='button';ls.innerHTML=STI+'ستوري';ls.onclick=()=>{const {ids}=lqIds();if(!ids.length){toast('اكتبي الشرح أولاً');return}showLectureStory(ids)};const lb=document.createElement('button');lb.className='lqb';lb.id='lq';lb.hidden=true;lb.innerHTML=PDFI+'حفظ شرح هذا اللقاء<b></b>';lb.onclick=()=>{const {ids}=lqIds();if(!ids.length){toast('اكتبي الشرح أولاً');return}makePDF(ids);SV={at:Date.now(),ids};try{localStorage.setItem(SK,JSON.stringify(SV))}catch(e){}setTimeout(lqUpd,1500)};lw.append(lb,ls);document.body.appendChild(lw)}
   lqUpd();
   document.querySelectorAll('.note textarea').forEach(grow);
+  document.querySelectorAll('.note textarea').forEach(t=>rvShow(t));
+  const rvEdit=e=>{const r=e.target.closest('.rv');if(!r)return;if(e.type==='keydown'&&e.key!=='Enter')return;const n=r.closest('.note'),t=n.querySelector('textarea');n.classList.remove('fm');grow(t);t.focus()};
+  $('#main').addEventListener('click',rvEdit);$('#main').addEventListener('keydown',rvEdit);
   count();
   const L=localStorage.getItem(LK);if(L&&notes[L])$('#last').hidden=false;
 
@@ -706,7 +727,28 @@ const RX_STAR=/^\s*(?:\*+|★|⭐️?|☆|✩|🌟)\s*/;
 const RX_KW=/مليون\s*خط|دائرة|دائره|دايرة|دايره/;
 const PUN=/^[،,.؛;:!؟?»)\]”"]+$/;
 function words(s,f,out){String(s).split(/\s+/).filter(Boolean).forEach(w=>{const l=out[out.length-1];if(PUN.test(w)&&l)l.w+=w;else out.push({w,f})})}
-function inlineToks(line){const out=[];words(line,'',out);return out}
+function inlineToks(line){const out=[],rx=/\(([^()]*)\)|\[([^\[\]]*)\]|"([^"]*)"|“([^”]*)”/g;let i=0,m;
+  while(m=rx.exec(line)){words(line.slice(i,m.index),'',out);if(m[1]!=null)words(m[1],'b',out);else if(m[2]!=null)words(m[2],'h',out);else{const n=out.length;words(m[3]??m[4],'q',out);if(out.length>n){out[n].w='«'+out[n].w;out[out.length-1].w+='»'}}i=rx.lastIndex}
+  words(line.slice(i),'',out);return out}
+/* the same marks shown on the page when she is not editing a note */
+function fmtInline(s){return esc(s).replace(/&quot;([^&]*?)&quot;|“([^”]*)”/g,(_,a,b)=>'<span class="rq">«'+(a??b)+'»</span>').replace(/\(([^()]*)\)/g,'<b>$1</b>').replace(/\[([^\[\]]*)\]/g,'<mark class="hl">$1</mark>').replace(/(قاعد[ةه]|قواعد)/g,'<i class="rs" aria-hidden="true">★</i>$1')}
+function fmtHTML(text){let h='',prev='';
+  String(text).replace(/\r/g,'').split('\n').forEach(raw=>{
+    if(!raw.trim()){h+='<div class="rgap"></div>';prev='';return}
+    let s=raw,m,kind='p',num='';
+    if(m=s.match(RX_NUM)){kind='step';num=AR(m[1]);s=s.slice(m[0].length)}
+    else if(m=s.match(RX_ORD)){kind='step';num=AR(ORD.indexOf(m[1])+1)}
+    else if(m=s.match(RX_ARW)){kind='arrow';s=s.slice(m[0].length)}
+    else if(m=s.match(RX_STAR)){kind='star';s=s.slice(m[0].length)}
+    if(kind==='step'){if(prev==='step')h+='<div class="rdown" aria-hidden="true">↓</div>';h+=`<div class="rstep"><span class="rn">${num}</span><span>${fmtInline(s)}</span></div>`}
+    else if(kind==='arrow')h+=`<div class="rarw"><span class="ra" aria-hidden="true">←</span><span>${fmtInline(s)}</span></div>`
+    else if(kind==='star')h+=`<div class="rarw"><span class="ra rs" aria-hidden="true">★</span><b>${fmtInline(s)}</b></div>`
+    else h+=`<div class="rp">${fmtInline(s)}</div>`;
+    prev=kind});
+  return h}
+function rvShow(t){if(!t)return;const n=t.closest('.note');if(!n)return;const v=t.value.trim(),r=n.querySelector('.rv');
+  if(!v||document.activeElement===t){n.classList.remove('fm');return}r.innerHTML=fmtHTML(t.value);n.classList.add('fm')}
+window.rvShow=rvShow;
 /* lay a note out as rows of fixed height so pages / stories can be split between rows */
 function richRows(c,text,W,o){const rows=[],f=o.f;let sid=0,prev='';
   String(text).replace(/\r/g,'').split('\n').forEach(raw=>{
@@ -718,8 +760,8 @@ function richRows(c,text,W,o){const rows=[],f=o.f;let sid=0,prev='';
     const toks=inlineToks(s).map(t=>(/قاعد[ةه]|قواعد/.test(t.w)?{...t,s:1}:t)),bold=kind==='star',font=(bold?'800 ':'500 ')+f+'px '+o.fam;c.font=font;const sp=c.measureText(' ').width;
     const pad=kind==='step'?f*.55:0,ind=kind==='step'?f*1.8:kind==='p'?0:f*1.5,avail=W-2*pad-ind;
     const lines=[];let cur=[],cw=0;
-    toks.forEach(t=>{const w=c.measureText(t.w).width+(t.f==='c'?f*.3:0)+(t.s?f*1.32:0);if(cur.length&&cw+sp+w>avail){lines.push(cur);cur=[];cw=0}cw+=(cur.length?sp:0)+w;cur.push(t)});
-    if(cur.length)lines.push(cur);if(!lines.length)lines.push([]);
+    toks.forEach(t=>{c.font=t.f==='b'?font.replace(/^\d+ /,'800 '):t.f==='q'?font.replace(/^\d+ /,'700 '):font;const w=c.measureText(t.w).width+(t.f==='c'?f*.3:0)+(t.s?f*1.32:0);if(cur.length&&cw+sp+w>avail){lines.push(cur);cur=[];cw=0}cw+=(cur.length?sp:0)+w;cur.push(t)});
+    c.font=font;if(cur.length)lines.push(cur);if(!lines.length)lines.push([]);
     if(kind==='step'){sid++;rows.push(prev==='step'?{h:f*1.3,down:1,pad}:{h:rows.length?f*.35:0});rows.push({h:f*.4,box:sid})}
     else if(prev==='step')rows.push({h:f*.35});
     lines.forEach((ws,i)=>rows.push({h:o.lh,box:kind==='step'?sid:0,kind:i?'':kind,num,ws,font,ind,pad,bold}));
@@ -742,8 +784,8 @@ function drawRows(c,rows,xR,y0,W,o){const f=o.f;let y=y0;const P=rows.map(r=>{co
     if(r.kind==='star')star5(c,x-f*.6,m,f*.55,'#e7bf55');
     x-=r.ind;c.font=r.font;c.textBaseline='middle';const sp=c.measureText(' ').width;
     const gs=[];r.ws.forEach(t=>{const l=gs[gs.length-1];if(l&&l.f===t.f&&!t.s&&!l.s)l.w+=' '+t.w;else gs.push({w:t.w,f:t.f,s:t.s})});
-    gs.forEach(g=>{c.font=r.font;if(g.s){star5(c,x-f*.52,m-f*.04,f*.5,'#e8cf8a');x-=f*1.32;c.font=r.font}if(g.f==='c')x-=f*.3;const w=c.measureText(g.w).width;
-      c.fillStyle=r.bold?'#2a241d':o.ink;txt(c,g.w,x,m+f*.1,'right');
+    gs.forEach(g=>{c.font=r.font;if(g.s){star5(c,x-f*.52,m-f*.04,f*.5,'#e8cf8a');x-=f*1.32;c.font=r.font}if(g.f==='b'||g.f==='q')c.font=r.font.replace(/^\d+ /,g.f==='q'?'700 ':'800 ');if(g.f==='h'){const hw=c.measureText(g.w).width;c.fillStyle='rgba(170,207,238,.6)';rr(c,x-hw-f*.12,m-f*.5,hw+f*.24,f*1.15,f*.22);c.fill()}if(g.f==='c')x-=f*.3;const w=c.measureText(g.w).width;
+      c.fillStyle=g.f==='q'?'#6b5b45':r.bold?'#2a241d':o.ink;txt(c,g.w,x,m+f*.1,'right');
       if(g.f==='u'){c.strokeStyle=IC.ln;c.lineWidth=o.thin*1.6;[f*.66,f*.9].forEach(d=>{c.beginPath();c.moveTo(x-w,m+d);c.lineTo(x,m+d);c.stroke()})}
       if(g.f==='c'){const ex=x-w/2,rx=w/2+f*.34,ry=f*.8;c.strokeStyle='#c98a72';c.lineWidth=o.thin*1.3;c.beginPath();c.ellipse(ex,m+f*.04,rx,ry,-.03,0,Math.PI*2);c.stroke();c.globalAlpha=.55;c.lineWidth=o.thin*.8;c.beginPath();c.ellipse(ex+f*.06,m+f*.02,rx+f*.08,ry-f*.05,.045,Math.PI*.15,Math.PI*1.9);c.stroke();c.globalAlpha=1;x-=f*.3}
       x-=w+sp})});
@@ -906,7 +948,7 @@ function settle(t){
   t.style.transition='height .35s ease';requestAnimationFrame(()=>{t.style.height=h+'px'});
   setTimeout(()=>{t.style.transition=''},400)}
 /* after she leaves a note, stay in writing view until she actually scrolls */
-function release(){if(!pend)return;const t=pend;pend=null;armed=false;settle(t);document.body.classList.remove('writing')}
+function release(){if(!pend)return;const t=pend;pend=null;armed=false;settle(t);setTimeout(()=>{if(document.activeElement!==t&&window.rvShow)rvShow(t)},420);document.body.classList.remove('writing')}
 const onMove=()=>{if(armed)release()};
 addEventListener('touchmove',onMove,{passive:true});addEventListener('wheel',onMove,{passive:true});
 addEventListener('keydown',e=>{if(armed&&['ArrowDown','ArrowUp','PageDown','PageUp','Space'].includes(e.code))release()});
